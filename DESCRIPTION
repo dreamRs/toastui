@@ -4,7 +4,7 @@ Version: 0.4.0.9000
 Authors@R: c(
   person("Victor", "Perrier", email = "victor.perrier@dreamrs.fr", role = c("aut", "cre", "cph")),
   person("Fanny", "Meyer", role = "aut"),
-  person("NHN FE Development Lab", role = "cph", comment = "tui-grid, tui-calendar, tui-chart libraries"))
+  person("NHN FE Development Lab", role = "cph", comment = "tui-grid, tui-calendar, tui-chart, tui-editor libraries"))
 Description: Create interactive tables, calendars, charts and markdown WYSIWYG editor with 'TOAST UI' <https://ui.toast.com/> libraries to
   integrate in 'shiny' applications or 'rmarkdown' 'HTML' documents.
 License: MIT + file LICENSE
@@ -30,7 +30,7 @@ Suggests:
     scales, 
     tinytest
 VignetteBuilder: knitr
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
 URL: https://dreamrs.github.io/toastui/
 BugReports: https://github.com/dreamRs/toastui/issues
+Config/roxygen2/version: 8.1.1

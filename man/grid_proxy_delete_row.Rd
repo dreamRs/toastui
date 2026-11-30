@@ -81,8 +81,8 @@ if (interactive())
   shinyApp(ui, server)
 }
 \seealso{
-Other datagrid proxy methods: 
-\code{\link{datagrid_proxy}()},
-\code{\link{grid_proxy_add_row}()}
+Other datagrid proxy methods:
+\code{\link[=datagrid_proxy]{datagrid_proxy()}},
+\code{\link[=grid_proxy_add_row]{grid_proxy_add_row()}}
 }
 \concept{datagrid proxy methods}

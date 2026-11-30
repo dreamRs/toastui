@@ -39,13 +39,13 @@ if (interactive())
   shinyApp(ui, server)
 }
 \seealso{
-Other calendar proxy methods: 
-\code{\link{cal_proxy_clear_selection}()},
-\code{\link{cal_proxy_options}()},
-\code{\link{cal_proxy_toggle}()},
-\code{\link{cal_proxy_view}()},
+Other calendar proxy methods:
+\code{\link[=cal_proxy_clear_selection]{cal_proxy_clear_selection()}},
+\code{\link[=cal_proxy_options]{cal_proxy_options()}},
+\code{\link[=cal_proxy_toggle]{cal_proxy_toggle()}},
+\code{\link[=cal_proxy_view]{cal_proxy_view()}},
 \code{\link{calendar-proxy-navigate}},
 \code{\link{calendar-proxy-schedule}},
-\code{\link{calendar_proxy}()}
+\code{\link[=calendar_proxy]{calendar_proxy()}}
 }
 \concept{calendar proxy methods}

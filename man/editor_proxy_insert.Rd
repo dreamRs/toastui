@@ -85,10 +85,10 @@ if (interactive())
   shinyApp(ui, server)
 }
 \seealso{
-Other editor proxy methods: 
+Other editor proxy methods:
 \code{\link{editor-proxy-show-hide}},
-\code{\link{editor_proxy}()},
-\code{\link{editor_proxy_change_preview}()},
-\code{\link{editor_proxy_reset}()}
+\code{\link[=editor_proxy]{editor_proxy()}},
+\code{\link[=editor_proxy_change_preview]{editor_proxy_change_preview()}},
+\code{\link[=editor_proxy_reset]{editor_proxy_reset()}}
 }
 \concept{editor proxy methods}

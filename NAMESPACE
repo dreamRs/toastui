@@ -79,34 +79,46 @@ export(reset_grid_theme)
 export(set_grid_lang)
 export(set_grid_theme)
 export(validateOpts)
-importFrom(htmltools,as.tags)
-importFrom(htmltools,doRenderTags)
-importFrom(htmltools,findDependencies)
-importFrom(htmltools,resolveDependencies)
-importFrom(htmltools,tagList)
-importFrom(htmltools,tags)
-importFrom(htmltools,validateCssUnit)
-importFrom(htmlwidgets,JS)
-importFrom(htmlwidgets,createWidget)
-importFrom(htmlwidgets,shinyRenderWidget)
-importFrom(htmlwidgets,shinyWidgetOutput)
-importFrom(htmlwidgets,sizingPolicy)
+importFrom(htmltools,
+  as.tags,
+  doRenderTags,
+  findDependencies,
+  resolveDependencies,
+  tagList,
+  tags,
+  validateCssUnit
+)
+importFrom(htmlwidgets,
+  JS,
+  createWidget,
+  shinyRenderWidget,
+  shinyWidgetOutput,
+  sizingPolicy
+)
 importFrom(magrittr,"%>%")
 importFrom(phosphoricons,ph)
-importFrom(rlang,as_function)
-importFrom(rlang,as_label)
-importFrom(rlang,enexprs)
-importFrom(rlang,enquo)
-importFrom(rlang,enquos)
-importFrom(rlang,eval_tidy)
-importFrom(rlang,exec)
-importFrom(rlang,has_name)
-importFrom(rlang,have_name)
-importFrom(rlang,is_list)
-importFrom(shiny,getDefaultReactiveDomain)
-importFrom(shiny,registerInputHandler)
+importFrom(rlang,
+  as_function,
+  as_label,
+  enexprs,
+  enquo,
+  enquos,
+  eval_tidy,
+  exec,
+  has_name,
+  have_name,
+  is_list
+)
+importFrom(shiny,
+  getDefaultReactiveDomain,
+  registerInputHandler
+)
 importFrom(shinyWidgets,html_dependency_bttn)
-importFrom(stats,complete.cases)
-importFrom(stats,setNames)
-importFrom(utils,modifyList)
-importFrom(utils,type.convert)
+importFrom(stats,
+  complete.cases,
+  setNames
+)
+importFrom(utils,
+  modifyList,
+  type.convert
+)

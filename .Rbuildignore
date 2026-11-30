@@ -16,3 +16,4 @@
 ^webpack\.common\.js$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
+^.*\.patch$

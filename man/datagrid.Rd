@@ -37,7 +37,8 @@ datagrid(
 
 \item{colnames}{Alternative colnames to be displayed in the header.}
 
-\item{colwidths}{Width for the columns, can be \code{"auto"} (width is determined by column's content)
+\item{colwidths}{Width for the columns, can be \code{"fit"} (default, columns fit the width of the grid),
+\code{"guess"} (width is estimated from column's content, see \code{guess_colwidths_opts})
 or a single or numeric vector to set the width in pixel. Use \code{NULL} to disable and use default behavior.}
 
 \item{align}{Alignment for columns content: \code{"auto"} (numeric and date on right, other on left), \code{"right"},
