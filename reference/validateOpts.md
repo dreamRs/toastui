@@ -49,8 +49,6 @@ validateOpts(
 
 ## Value
 
-A `datagrid` htmlwidget.
-
 a `list` of options to use in
 [`grid_editor()`](https://dreamrs.github.io/toastui/reference/grid-editor.md).
 

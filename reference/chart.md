@@ -75,7 +75,7 @@ mydata <- data.frame(
 # Chart using mapping
 chart(mydata, caes(x = month, y = value), type = "bar")
 
-{"x":{"config":{"type":"barChart","data":{"categories":["January","February","March","April","May","June","July","August","September","October","November","December"],"series":[{"name":"value","data":[8,45,29,30,98,76,24,52,12,54,77,100]}]},"options":{"chart":{"height":"auto","width":"auto"},"xAxis":{"title":"month"},"yAxis":{"title":"value"},"usageStatistics":false}}},"evals":[],"jsHooks":[]}
+{"x":{"config":{"type":"barChart","data":{"categories":["January","February","March","April","May","June","July","August","September","October","November","December"],"series":[{"name":"value","data":[14,5,76,17,13,33,77,82,32,69,55,11]}]},"options":{"chart":{"height":"auto","width":"auto"},"xAxis":{"title":"month"},"yAxis":{"title":"value"},"usageStatistics":false}}},"evals":[],"jsHooks":[]}
 # Otherwise:
 chart(
   data = list(
@@ -94,5 +94,5 @@ chart(
   type = "column"
 )
 
-{"x":{"config":{"type":"columnChart","data":{"categories":["January","February","March","April","May","June","July","August","September","October","November","December"],"series":[{"name":"Value","data":[8,45,29,30,98,76,24,52,12,54,77,100]}]},"options":{"chart":{"title":"My title","height":"auto","width":"auto"},"legend":{"visible":false},"usageStatistics":false}}},"evals":[],"jsHooks":[]}
+{"x":{"config":{"type":"columnChart","data":{"categories":["January","February","March","April","May","June","July","August","September","October","November","December"],"series":[{"name":"Value","data":[14,5,76,17,13,33,77,82,32,69,55,11]}]},"options":{"chart":{"title":"My title","height":"auto","width":"auto"},"legend":{"visible":false},"usageStatistics":false}}},"evals":[],"jsHooks":[]}
 ```

@@ -10,7 +10,7 @@
   Fanny Meyer](https://twitter.com/_mfaan)**. Author.
 
 - **NHN FE Development Lab**. Copyright holder.  
-  tui-grid, tui-calendar, tui-chart libraries
+  tui-grid, tui-calendar, tui-chart, tui-editor libraries
 
 ## Citation
 
