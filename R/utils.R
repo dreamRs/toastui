@@ -53,13 +53,51 @@ make_styles <- function(styles, class) {
   }
 }
 
+# Generate unique IDs without using the random number generator
+# (calling sample() would modify the user's .Random.seed).
+.toastui_ids <- new.env(parent = emptyenv())
+.toastui_ids$counter <- 0L
 genId <- function(bytes = 12, n = 1) {
-  replicate(
-    n = n,
-    paste(format(as.hexmode(sample(256, bytes, replace = TRUE) - 1), width = 2), collapse = "")
+  vapply(
+    X = seq_len(n),
+    FUN = function(i) {
+      .toastui_ids$counter <- .toastui_ids$counter + 1L
+      id <- paste0(
+        format(as.hexmode(as.integer(Sys.getpid() %% 65536L)), width = 4),
+        format(as.hexmode(as.integer(as.numeric(Sys.time()) %% 1e6)), width = 5),
+        format(as.hexmode(.toastui_ids$counter), width = 6)
+      )
+      substr(id, 1, bytes * 2)
+    },
+    FUN.VALUE = character(1)
   )
 }
 
+
+get_coltypes <- function(data) {
+  lapply(
+    X = data,
+    FUN = function(x) {
+      if (inherits(x, "POSIXct")) {
+        "POSIXct"
+      } else if (inherits(x, "Date")) {
+        "Date"
+      } else if (is.factor(x)) {
+        "factor"
+      } else if (is.logical(x)) {
+        "logical"
+      } else if (is.integer(x)) {
+        "integer"
+      } else if (is.numeric(x)) {
+        "numeric"
+      } else if (is.character(x)) {
+        "character"
+      } else {
+        "unknown"
+      }
+    }
+  )
+}
 
 get_align <- function(data) {
   vapply(
@@ -114,6 +152,15 @@ list_ <- function(...) {
   dropNulls(list(...))
 }
 
+# Quote a string to be used in JavaScript code (escape backslashes, quotes and new lines)
+js_string <- function(x) {
+  x <- gsub("\\", "\\\\", x, fixed = TRUE)
+  x <- gsub("'", "\\'", x, fixed = TRUE)
+  x <- gsub("\n", "\\n", x, fixed = TRUE)
+  x <- gsub("\r", "\\r", x, fixed = TRUE)
+  paste0("'", x, "'")
+}
+
 `%||%` <- function(x, y) {
   if (!is.null(x)) x else y
 }
@@ -123,7 +170,7 @@ list1 <- function(x) {
     return(NULL)
   if (is.logical(x))
     return(x)
-  if (length(x) == 1 & !is.list(x)) {
+  if (length(x) == 1 && !is.list(x)) {
     list(x)
   } else {
     x
@@ -132,7 +179,7 @@ list1 <- function(x) {
 
 rep_list <- function(l, n) {
   lapply(l, function(x) {
-    if (is.atomic(x) & !inherits(x, "JS_EVAL")) {
+    if (is.atomic(x) && !inherits(x, "JS_EVAL")) {
       rep_len(x, length.out = n)
     } else {
       lapply(seq_len(n), function(i) x)

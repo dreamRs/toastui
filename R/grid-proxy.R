@@ -24,17 +24,17 @@
 #'
 #' # Then you can call proxy methods in observer:
 #'
-#' # set datagrid proxy then call a cal_proxy_* function
+#' # set datagrid proxy then call a grid_proxy_* function
 #' datagrid_proxy("my_grid") %>%
-#'   datagrid_proxy_addrow(mydata)
+#'   grid_proxy_add_row(mydata)
 #'
 #' # or directly
-#' datagrid_proxy_addrow("my_grid", mydata)
+#' grid_proxy_add_row("my_grid", mydata)
 #'
 #' }
 datagrid_proxy <- function(shinyId, session = shiny::getDefaultReactiveDomain()) {
   if (is.null(session)) {
-    stop("grid_proxy must be called from the server function of a Shiny app")
+    stop("datagrid_proxy must be called from the server function of a Shiny app", call. = FALSE)
   }
 
   if (!is.null(session$ns) && nzchar(session$ns(NULL)) && substring(shinyId, 1, nchar(session$ns(""))) != session$ns("")) {

@@ -42,9 +42,9 @@ grid_selection_row <- function(grid,
   if (is.null(grid$x$options$rowHeaders)) {
     grid$x$options$rowHeaders <- list(config)
   } else {
-    grid$x$options$rowHeaders <- list(
-      grid$x$options$rowHeaders,
-      config
+    grid$x$options$rowHeaders <- c(
+      as.list(grid$x$options$rowHeaders),
+      list(config)
     )
   }
   grid$x$rowSelection <- list(

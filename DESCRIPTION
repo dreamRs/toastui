@@ -20,7 +20,8 @@ Imports:
     phosphoricons,
     rlang,
     shiny (>= 1.1.0),
-    shinyWidgets
+    shinyWidgets,
+    stats
 Suggests: 
     apexcharter,
     bslib,

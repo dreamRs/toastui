@@ -12,8 +12,14 @@ export class DatagridFormatRenderer {
 
   render(props) {
     var formatted = props.columnInfo.renderer.options.formatted;
-    if (typeof formatted == "object") {
+    if (formatted !== null && typeof formatted == "object") {
       formatted = formatted[props.rowKey];
+    }
+    // rows added after rendering (e.g. with grid_proxy_add_row()) have no formatted value
+    if (typeof formatted === "undefined" || formatted === null) {
+      formatted = props.value === null || typeof props.value === "undefined" ? "" : String(props.value);
+      this.el.textContent = formatted;
+      return;
     }
     this.el.innerHTML = formatted;
   }

@@ -32,7 +32,7 @@ grid_editor <- function(grid,
   type <- match.arg(type)
   if (identical(type, "number")) {
     type <- "text"
-    validation$type <- "number"
+    validation$dataType <- "number"
   }
   grid$x$dataAsInput <- TRUE
   if (length(validation) < 1) {
@@ -40,7 +40,7 @@ grid_editor <- function(grid,
   } else {
     grid$x$validationInput <- TRUE
   }
-  if (type %in% c("checkbox", "select", "radio") & is.null(choices))
+  if (type %in% c("checkbox", "select", "radio") && is.null(choices))
     stop("grid_editor: choices must be specified for checkbox, select and radio types", call. = FALSE)
   if (type %in% c("text", "password")) {
     grid_columns(
@@ -105,7 +105,7 @@ grid_editor_opts <- function(grid,
                              session = shiny::getDefaultReactiveDomain()) {
   check_grid(grid, "grid_editor_opts")
   grid$x$options$editingEvent <- match.arg(editingEvent)
-  if (!is.null(session))
+  if (!is.null(session) && !is.null(actionButtonId))
     actionButtonId <- session$ns(actionButtonId)
   grid$x$updateEditOnClick <- actionButtonId
   return(grid)
@@ -125,9 +125,6 @@ grid_editor_opts <- function(grid,
 #' @param regExp A regular expression to validate content.
 #' @param unique If set to \code{TRUE}, check the uniqueness on the data of the column.
 #' @param jsfun A \code{JS} function to validate content.
-#'
-#' @return A `datagrid` htmlwidget.
-#' @export
 #'
 #' @importFrom htmlwidgets JS
 #'
@@ -183,7 +180,7 @@ grid_editor_date <- function(grid,
                              timepicker = c("none", "tab", "normal"),
                              weekStartDay = NULL,
                              language = NULL) {
-  check_grid(grid, "grid_editor")
+  check_grid(grid, "grid_editor_date")
   type <- match.arg(type)
   timepicker <- match.arg(timepicker)
   options <- dropNulls(list(format = format, language = language, weekStartDay = weekStartDay))

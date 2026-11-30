@@ -25,7 +25,7 @@ grid_col_button <- function(grid,
                             ...) {
   check_grid(grid, "grid_col_button")
   stopifnot(is.character(status))
-  stopifnot(is.character(column) & length(column) == 1)
+  stopifnot(is.character(column), length(column) == 1)
   column <- check_grid_column(grid, column)
   if (!is.null(icon)) {
     icon_deps <- htmltools::findDependencies(icon)
@@ -70,7 +70,7 @@ grid_col_checkbox <- function(grid,
                               class = "form-check d-flex justify-content-center my-1",
                               ...) {
   check_grid(grid, "grid_col_checkbox")
-  stopifnot(is.character(column) & length(column) == 1)
+  stopifnot(is.character(column), length(column) == 1)
   column <- check_grid_column(grid, column)
   grid_columns(
     grid = grid,

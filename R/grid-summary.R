@@ -36,6 +36,7 @@ grid_summary <- function(grid,
         grid = grid,
         columns = i,
         stat = stat,
+        digits = digits,
         label = label,
         sep = sep,
         position = position,
@@ -53,10 +54,10 @@ grid_summary <- function(grid,
   if (!is.null(digits)) {
     stat <- paste(stat, sprintf("toFixed(%s)", digits), sep = ".")
   }
-  body <- sprintf("'%s' + valueMap.%s", label, stat)
+  body <- sprintf("%s + valueMap.%s", js_string(label), stat)
   body <- paste(
     body,
-    collapse = sprintf("+ '%s' +", sep)
+    collapse = sprintf(" + %s + ", js_string(sep))
   )
   fun <- JS("function(valueMap) { ", paste0("return ", body, ";"), " }")
   if (!is.null(js_function)) {

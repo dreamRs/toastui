@@ -21,14 +21,15 @@ export class DatagridButtonRenderer {
   }
 
   render(props) {
-    var label;
-    if (props.columnInfo.renderer.options.hasOwnProperty("label")) {
-      label = props.columnInfo.renderer.options.label;
+    const options = props.columnInfo.renderer.options;
+    // `label` and `icon` are defined server-side and can contain HTML,
+    // cell values may come from users and are inserted as text.
+    var html = options.hasOwnProperty("icon") ? options.icon + " " : "";
+    var text = null;
+    if (options.hasOwnProperty("label")) {
+      html += String(options.label);
     } else {
-      label = String(props.value);
-    }
-    if (props.columnInfo.renderer.options.hasOwnProperty("icon")) {
-      label = props.columnInfo.renderer.options.icon + " " + label;
+      text = String(props.value);
     }
     const inputId = props.columnInfo.renderer.options.inputId;
     this.el.onclick = function () {
@@ -36,6 +37,9 @@ export class DatagridButtonRenderer {
         Shiny.setInputValue(inputId, String(props.value), {priority: "event"});
       }
     };
-    this.el.innerHTML = label;
+    this.el.innerHTML = html;
+    if (text !== null) {
+      this.el.appendChild(document.createTextNode(text));
+    }
   }
 }

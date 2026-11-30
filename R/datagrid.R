@@ -9,7 +9,8 @@
 #' @param pagination Number of rows per page to display, default to `NULL` (no pagination).
 #' @param filters Logical, allow to filter columns.
 #' @param colnames Alternative colnames to be displayed in the header.
-#' @param colwidths Width for the columns, can be `"auto"` (width is determined by column's content)
+#' @param colwidths Width for the columns, can be `"fit"` (default, columns fit the width of the grid),
+#'  `"guess"` (width is estimated from column's content, see `guess_colwidths_opts`)
 #'  or a single or numeric vector to set the width in pixel. Use `NULL` to disable and use default behavior.
 #' @param align Alignment for columns content: `"auto"` (numeric and date on right, other on left), `"right"`,
 #'  `"center"` or `"left"`. Use `NULL` to ignore.
@@ -86,8 +87,11 @@ datagrid <- function(data = list(),
   )
 
   options <- modifyList(x = options, val = list(...), keep.null = FALSE)
-  if (!isTRUE(contextmenu))
-    options <- c(options, list(contextMenu = NULL))
+  if (is.list(contextmenu)) {
+    options$contextMenu <- contextmenu
+  } else if (!isTRUE(contextmenu) && is.null(options$contextMenu)) {
+    options["contextMenu"] <- list(NULL)
+  }
 
   if (!is.null(pagination)) {
     options$pageOptions <- list(
@@ -106,6 +110,7 @@ datagrid <- function(data = list(),
     ncol = ncol(data),
     data = data,
     colnames = names(data),
+    coltypes = get_coltypes(data),
     options = options,
     theme = theme,
     themeOptions = getOption(

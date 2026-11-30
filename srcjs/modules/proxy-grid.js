@@ -8,17 +8,22 @@ export function ProxyGrid() {
       function (obj) {
         var grid = utils.getWidget(obj.id);
         if (typeof grid != "undefined") {
-          grid[obj.data.method].apply(null, obj.data.options);
+          var method = grid[obj.data.method];
+          if (typeof method !== "function") {
+            console.warn("datagrid proxy: unknown method '" + obj.data.method + "'.");
+            return;
+          }
+          var args = obj.data.options;
+          if (typeof args === "undefined" || args === null) {
+            args = [];
+          } else if (!Array.isArray(args)) {
+            args = [args];
+          }
+          // Call method with grid as `this`
+          method.apply(grid, args);
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            Shiny.setInputValue(obj.id + "_data:datagridEdit", {
-              data: grid.getData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(obj.id + "_data_filtered:datagridEdit", {
-              data: grid.getFilteredData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
+            utils.sendGridData(grid, obj.id, config);
           }
         }
       }
@@ -35,14 +40,7 @@ export function ProxyGrid() {
           );
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            Shiny.setInputValue(obj.id + "_data:datagridEdit", {
-              data: grid.getData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(obj.id + "_data_filtered:datagridEdit", {
-              data: grid.getFilteredData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
+            utils.sendGridData(grid, obj.id, config);
           }
         }
       }
@@ -58,14 +56,7 @@ export function ProxyGrid() {
           );
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            Shiny.setInputValue(obj.id + "_data:datagridEdit", {
-              data: grid.getData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(obj.id + "_data_filtered:datagridEdit", {
-              data: grid.getFilteredData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
+            utils.sendGridData(grid, obj.id, config);
           }
         }
       }
@@ -84,18 +75,9 @@ export function ProxyGrid() {
             data.push(row);
           }
           grid.appendRows(data, true);
-          //console.log(grid);
-
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            Shiny.setInputValue(obj.id + "_data:datagridEdit", {
-              data: grid.getData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(obj.id + "_data_filtered:datagridEdit", {
-              data: grid.getFilteredData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
+            utils.sendGridData(grid, obj.id, config);
           }
         }
       }
@@ -107,20 +89,11 @@ export function ProxyGrid() {
         if (typeof grid != "undefined") {
           const idx = obj.data.rowKey;
           for (let i = 0; i < idx.length; i += 1) {
-            //console.log(idx[i]);
-            //console.log(grid);
             grid.removeRow(idx[i]);
           }
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            Shiny.setInputValue(obj.id + "_data:datagridEdit", {
-              data: grid.getData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(obj.id + "_data_filtered:datagridEdit", {
-              data: grid.getFilteredData(),
-              colnames: config.colnames,
-            }, {priority: "event"});
+            utils.sendGridData(grid, obj.id, config);
           }
         }
       }

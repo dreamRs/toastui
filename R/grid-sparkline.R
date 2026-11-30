@@ -24,7 +24,7 @@ grid_sparkline <- function(grid,
   height <- validateCssUnit(height)
   if (!is.function(renderer))
     stop("grid_sparkline: `renderer` must be a function", call. = FALSE)
-  if (!is.character(column) | length(column) != 1)
+  if (!is.character(column) || length(column) != 1)
     stop("grid_sparkline: `column` must be a character of length one.", call. = FALSE)
   rendered <- lapply(
     X = grid$x$data_df[[column]],

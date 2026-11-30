@@ -24,15 +24,42 @@ export function getConfig(id) {
   return configObj;
 }
 
-export function addStyle(styles) {
-  var css = document.createElement("style");
-  css.type = "text/css";
-  if (css.styleSheet) {
-    css.styleSheet.cssText = styles;
-  } else {
-    css.appendChild(document.createTextNode(styles));
+// Add a <style> tag in <head>.
+// If an id is provided, an existing tag with same id is replaced
+// (avoids accumulating tags each time a widget is re-rendered in Shiny).
+export function addStyle(styles, id) {
+  var css;
+  if (typeof id === "string") {
+    css = document.getElementById(id);
+    if (css !== null) {
+      css.textContent = styles;
+      return;
+    }
   }
+  css = document.createElement("style");
+  css.type = "text/css";
+  if (typeof id === "string") {
+    css.id = id;
+  }
+  css.appendChild(document.createTextNode(styles));
   document.getElementsByTagName("head")[0].appendChild(css);
+}
+
+// Send grid's data (all and filtered) to Shiny
+export function sendGridData(grid, id, config) {
+  if (!HTMLWidgets.shinyMode || typeof grid === "undefined" || typeof config === "undefined") {
+    return;
+  }
+  Shiny.setInputValue(id + "_data:datagridEdit", {
+    data: grid.getData(),
+    colnames: config.colnames,
+    coltypes: config.coltypes,
+  }, {priority: "event"});
+  Shiny.setInputValue(id + "_data_filtered:datagridEdit", {
+    data: grid.getFilteredData(),
+    colnames: config.colnames,
+    coltypes: config.coltypes,
+  }, {priority: "event"});
 }
 
 export function rescale(x, from, to) {

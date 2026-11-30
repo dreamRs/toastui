@@ -8,7 +8,7 @@ import TuiDatePicker from "tui-date-picker";
 
 
 import { ProxyGrid } from "../modules/proxy-grid";
-import { addStyle } from "../modules/utils";
+import { addStyle, sendGridData } from "../modules/utils";
 
 import { DatagridBarRenderer } from "../modules/grid-renderer-bar";
 import { DatagridFormatRenderer } from "../modules/grid-renderer-format";
@@ -56,11 +56,14 @@ HTMLWidgets.widget({
   type: "output",
 
   factory: function (el, width, height) {
-    var grid, config;
+    var grid, config, editButtonListener;
 
     return {
       renderValue: function (x) {
-        addStyle(".datagrid-sparkline-cell {overflow: visible !important;}");
+        addStyle(
+          ".datagrid-sparkline-cell {overflow: visible !important;}",
+          "datagrid-sparkline-style"
+        );
         var container = document.getElementById(el.id + "-container");
         if (typeof grid !== "undefined") {
           grid.destroy();
@@ -120,7 +123,7 @@ HTMLWidgets.widget({
           //console.log(x.rowClass);
           for (let i = 0; i < x.rowClass.length; i += 1) {
             //console.log(x.rowClass[i].styles);
-            addStyle(x.rowClass[i].styles);
+            addStyle(x.rowClass[i].styles, "style-" + x.rowClass[i].class);
             for (let j = 0; j < x.rowClass[i].rowKey.length; j += 1) {
               grid.addRowClassName(
                 x.rowClass[i].rowKey[j],
@@ -135,7 +138,7 @@ HTMLWidgets.widget({
           //console.log(x.cellClass);
           for (let i = 0; i < x.cellClass.length; i += 1) {
             //console.log(x.cellClass[i].styles);
-            addStyle(x.cellClass[i].styles);
+            addStyle(x.cellClass[i].styles, "style-" + x.cellClass[i].class);
             for (let j = 0; j < x.cellClass[i].rowKey.length; j += 1) {
               grid.addCellClassName(
                 x.cellClass[i].rowKey[j],
@@ -150,7 +153,7 @@ HTMLWidgets.widget({
           // console.log(x.cellsClass);
           for (let i = 0; i < x.cellsClass.length; i += 1) {
             // console.log(x.cellsClass[i].styles);
-            addStyle(x.cellsClass[i].styles);
+            addStyle(x.cellsClass[i].styles, "style-" + x.cellsClass[i].class);
             for (let j = 0; j < x.cellsClass[i].rowKey.length; j += 1) {
               grid.addCellClassName(
                 x.cellsClass[i].rowKey[j],
@@ -162,11 +165,12 @@ HTMLWidgets.widget({
         }
 
         // Selection
-        if (x.hasOwnProperty("rowSelection") & HTMLWidgets.shinyMode) {
+        if (x.hasOwnProperty("rowSelection") && HTMLWidgets.shinyMode) {
           function rowSelection(ev) {
             Shiny.setInputValue(x.rowSelection.id + ":datagridRowSelection", {
               selected: grid.getCheckedRows(),
               colnames: x.colnames,
+              coltypes: x.coltypes,
               returnValue: x.rowSelection.returnValue,
             }, {priority: "event"});
           }
@@ -175,7 +179,7 @@ HTMLWidgets.widget({
           grid.on("check", rowSelection);
           grid.on("uncheck", rowSelection);
         }
-        if (x.hasOwnProperty("cellSelection") & HTMLWidgets.shinyMode) {
+        if (x.hasOwnProperty("cellSelection") && HTMLWidgets.shinyMode) {
           grid.on("selection", function (ev) {
             Shiny.setInputValue(x.cellSelection.id + ":datagridCellSelection", {
               selected: grid.getSelectionRange(),
@@ -184,7 +188,7 @@ HTMLWidgets.widget({
             }, {priority: "event"});
           });
         }
-        if (x.hasOwnProperty("clickEvent") & HTMLWidgets.shinyMode) {
+        if (x.hasOwnProperty("clickEvent") && HTMLWidgets.shinyMode) {
           grid.on("click", function (ev) {
             Shiny.setInputValue(x.clickEvent.id, {
               row: ev.rowKey + 1,
@@ -194,54 +198,19 @@ HTMLWidgets.widget({
         }
 
         // Edit
-        if (HTMLWidgets.shinyMode & (x.dataAsInput === true)) {
-          Shiny.setInputValue(el.id + "_data:datagridEdit", {
-            data: grid.getData(),
-            colnames: x.colnames,
-          }, {priority: "event"});
-          Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-            data: grid.getFilteredData(),
-            colnames: x.colnames,
-          }, {priority: "event"});
+        if (HTMLWidgets.shinyMode && x.dataAsInput === true) {
+          sendGridData(grid, el.id, x);
           grid.on("afterSort", function (ev) {
-            Shiny.setInputValue(el.id + "_data:datagridEdit", {
-              data: ev.instance.getData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-              data: ev.instance.getFilteredData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
+            sendGridData(grid, el.id, x);
           });
           grid.on("afterUnsort", function (ev) {
-            Shiny.setInputValue(el.id + "_data:datagridEdit", {
-              data: ev.instance.getData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-              data: ev.instance.getFilteredData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
+            sendGridData(grid, el.id, x);
           });
           grid.on("afterFilter", function (ev) {
-            Shiny.setInputValue(el.id + "_data:datagridEdit", {
-              data: ev.instance.getData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-              data: ev.instance.getFilteredData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
+            sendGridData(grid, el.id, x);
           });
           grid.on("afterUnfilter", function (ev) {
-            Shiny.setInputValue(el.id + "_data:datagridEdit", {
-              data: ev.instance.getData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-              data: ev.instance.getFilteredData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
+            sendGridData(grid, el.id, x);
           });
           if (x.validationInput === true) {
             Shiny.setInputValue(
@@ -260,40 +229,38 @@ HTMLWidgets.widget({
           if (x.hasOwnProperty("updateEditOnClick")) {
             const editButton = document.getElementById(x.updateEditOnClick);
             if (editButton === null) {
-              console.log("datagrid editor updateOnClick: could not find ID.");
-            } else {
-              editButton.addEventListener("click", function (ev) {
-                ev.instance.finishEditing();
-                ev.instance.blur();
-                Shiny.setInputValue(el.id + "_data:datagridEdit", {
-                  data: ev.instance.getData(),
-                  colnames: x.colnames,
-                }, {priority: "event"});
-                Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-                  data: ev.instance.getFilteredData(),
-                  colnames: x.colnames,
-                }, {priority: "event"});
+              console.warn(
+                "datagrid editor updateOnClick: could not find button with ID '" +
+                  x.updateEditOnClick +
+                  "', sending data at each change instead."
+              );
+              grid.on("afterChange", function (ev) {
+                sendGridData(grid, el.id, x);
               });
+            } else {
+              // remove listener from a previous render
+              if (typeof editButtonListener !== "undefined" && editButtonListener.button !== null) {
+                editButtonListener.button.removeEventListener("click", editButtonListener.fun);
+              }
+              const onEditButtonClick = function () {
+                // `ev` here is a DOM event: use the grid instance directly
+                grid.finishEditing();
+                grid.blur();
+                sendGridData(grid, el.id, x);
+              };
+              editButton.addEventListener("click", onEditButtonClick);
+              editButtonListener = { button: editButton, fun: onEditButtonClick };
             }
           } else {
-            grid.on("afterChange", function (ev) { //editingFinish
-              Shiny.setInputValue(el.id + "_data:datagridEdit", {
-                data: ev.instance.getData(),
-                colnames: x.colnames,
-              }, {priority: "event"});
-              Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-                data: ev.instance.getFilteredData(),
-                colnames: x.colnames,
-              }, {priority: "event"});
+            grid.on("afterChange", function (ev) {
+              sendGridData(grid, el.id, x);
             });
           }
         }
 
         // Drag and drop
-        if (HTMLWidgets.shinyMode & (x.dragInput === true)) {
-          //var rowDragged = -1;
+        if (HTMLWidgets.shinyMode && x.dragInput === true) {
           grid.on("drag", function (ev) {
-            //rowDragged = ev.rowKey + 1;
             Shiny.setInputValue(el.id + "_drag", {
               rowKey: ev.rowKey + 1,
               targetRowKey: ev.targetRowKey + 1,
@@ -304,14 +271,7 @@ HTMLWidgets.widget({
               rowKey: ev.rowKey + 1,
               targetRowKey: ev.targetRowKey + 1,
             }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data:datagridEdit", {
-              data: ev.instance.getData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
-            Shiny.setInputValue(el.id + "_data_filtered:datagridEdit", {
-              data: ev.instance.getFilteredData(),
-              colnames: x.colnames,
-            }, {priority: "event"});
+            sendGridData(grid, el.id, x);
           });
         }
       },

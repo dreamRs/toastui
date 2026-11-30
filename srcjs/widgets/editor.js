@@ -36,21 +36,32 @@ HTMLWidgets.widget({
     
     return {
       renderValue: function (x) {
+        // Destroy previous editor when re-rendered (e.g. in Shiny)
+        if (typeof editor !== "undefined") {
+          editor.destroy();
+        }
         var options = x.options;
         options.el = document.getElementById(el.id + "-editor");
+        options.el.innerHTML = "";
         editor = new Editor(options);
-        if (x.getMarkdownOnChange) {
-          editor.on("change", function() {
+        if (HTMLWidgets.shinyMode) {
+          var sendMarkdown = function () {
             Shiny.setInputValue(el.id + "_markdown", editor.getMarkdown());
-          });
-        }
-        if (x.getHTMLOnChange) {
-          editor.on("change", function() {
+          };
+          var sendHTML = function () {
             Shiny.setInputValue(el.id + "_html", editor.getHTML());
-          });
+          };
+          if (x.getMarkdownOnChange) {
+            sendMarkdown(); // initial value
+            editor.on("change", sendMarkdown);
+          }
+          if (x.getHTMLOnChange) {
+            sendHTML(); // initial value
+            editor.on("change", sendHTML);
+          }
         }
       },
-      
+
       getWidget: function () {
         return editor;
       },

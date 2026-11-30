@@ -91,7 +91,7 @@ grid_style_cell <- function(grid,
                             class = NULL,
                             cssProperties = NULL) {
   check_grid(grid, "grid_style_cell")
-  if (!is.character(column) | length(column) != 1)
+  if (!is.character(column) || length(column) != 1)
     stop("grid_style_cell: `column` must be a character of length one.", call. = FALSE)
   expr <- enquo(expr)
   rowKey <- eval_tidy(expr, data = grid$x$data_df)
@@ -243,7 +243,7 @@ grid_colorbar <- function(grid,
                           align = c("left", "center", "right")) {
   check_grid(grid, "grid_colorbar")
   align <- match.arg(align)
-  stopifnot(is.character(column) & length(column) == 1)
+  stopifnot(is.character(column), length(column) == 1)
   if (!column %in% grid$x$colnames) {
     stop(
       "grid_colorbar: invalid 'column' supplied, can't find in data.",
@@ -323,7 +323,11 @@ grid_style_column <- function(grid,
     props <- props[rep(1, times = nrow(grid$x$data_df)), , drop = FALSE]
   }
   props$datagridRowKey <- seq_len(nrow(grid$x$data_df))
-  lprops <- split(props, props[, setdiff(names(props), "datagridRowKey"), drop = FALSE])
+  lprops <- split(
+    x = props,
+    f = props[, setdiff(names(props), "datagridRowKey"), drop = FALSE],
+    drop = TRUE
+  )
   for (i in seq_along(lprops)) {
     props_ <- lprops[[i]]
     lprops_ <- lapply(
