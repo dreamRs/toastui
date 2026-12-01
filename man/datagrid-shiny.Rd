@@ -45,6 +45,16 @@ The following \code{input} values will be accessible in the server:
 \item \strong{input$outputId_validation} : contain results of validation rules applied to data, only available when using \code{validation} argument in \code{\link[=grid_editor]{grid_editor()}}
 }
 
+\code{input$outputId_data} and \code{input$outputId_data_filtered} have an attribute \code{"event"}
+indicating what triggered the update of the input, retrieve it with \code{attr(input$outputId_data, "event")}:
+\itemize{
+\item \code{"init"}: the grid has been rendered (or re-rendered).
+\item \code{"edit"}: data has been edited by the user in the grid (see \code{\link[=grid_editor]{grid_editor()}}).
+\item \code{"sort"} / \code{"filter"}: the grid has been sorted / filtered (or sort / filter removed).
+\item \code{"drop"}: a row has been moved with drag and drop (\code{datagrid(draggable = TRUE)}).
+\item \code{"proxy-add-rows"}, \code{"proxy-delete-rows"}, ...: data has been modified from the server with a proxy method (e.g. \code{\link[=grid_proxy_add_row]{grid_proxy_add_row()}}).
+}
+
 These other inputs can be defined using other functions:
 \itemize{
 \item \emph{row selection}: giving row selected with checkboxes or radio buttons in \code{inputId} defined in \code{\link[=grid_selection_row]{grid_selection_row()}}

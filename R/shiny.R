@@ -62,6 +62,14 @@ renderCalendar <- function(expr, env = parent.frame(), quoted = FALSE) {
 #' * **input$outputId_data_filtered** : contain the filtered data displayed in grid, only available when `datagrid(data_as_input = TRUE)` or when using [grid_editor()]
 #' * **input$outputId_validation** : contain results of validation rules applied to data, only available when using `validation` argument in [grid_editor()]
 #'
+#' `input$outputId_data` and `input$outputId_data_filtered` have an attribute `"event"`
+#' indicating what triggered the update of the input, retrieve it with `attr(input$outputId_data, "event")`:
+#' * `"init"`: the grid has been rendered (or re-rendered).
+#' * `"edit"`: data has been edited by the user in the grid (see [grid_editor()]).
+#' * `"sort"` / `"filter"`: the grid has been sorted / filtered (or sort / filter removed).
+#' * `"drop"`: a row has been moved with drag and drop (`datagrid(draggable = TRUE)`).
+#' * `"proxy-add-rows"`, `"proxy-delete-rows"`, ...: data has been modified from the server with a proxy method (e.g. [grid_proxy_add_row()]).
+#'
 #' These other inputs can be defined using other functions:
 #' * *row selection*: giving row selected with checkboxes or radio buttons in `inputId` defined in [grid_selection_row()]
 #' * *cell selection*: giving cell selected with mouse in `inputId` defined in [grid_selection_cell()]

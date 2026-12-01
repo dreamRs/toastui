@@ -110,3 +110,24 @@ grid_ <- datagrid(data.frame(a = 1:3)) %>%
 expect_identical(length(grid_$x$cellClass), 3L)
 
 expect_identical(toastui:::js_string("a'b\\c\nd"), "'a\\'b\\\\c\\nd'")
+
+
+# Event attribute in datagridEdit input -----------------------------------
+
+payload <- list(
+  data = rows,
+  colnames = list("zip", "flag", "n", "x", "d"),
+  coltypes = coltypes
+)
+expect_identical(
+  attr(toastui:::input_datagrid_edit(c(payload, list(event = "init"))), "event"),
+  "init"
+)
+expect_identical(
+  attr(toastui:::input_datagrid_edit(c(payload, list(event = "edit"))), "event"),
+  "edit"
+)
+expect_identical(
+  attr(toastui:::input_datagrid_edit(payload), "event"),
+  NA_character_
+)

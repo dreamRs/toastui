@@ -39,11 +39,14 @@ input_datagrid_cell_selection <- function(data, ...) {
 input_datagrid_edit <- function(data, ...) {
   if (is.null(data) || is.null(data$data))
     return(NULL)
-  rows_to_df(
+  res <- rows_to_df(
     rows = data$data,
     colnames = c(unlist(data$colnames), "rowKey"),
     coltypes = data$coltypes
   )
+  if (!is.null(res))
+    attr(res, "event") <- if (is.null(data$event)) NA_character_ else as.character(data$event)
+  res
 }
 
 input_datagrid_validation <- function(data, ...) {

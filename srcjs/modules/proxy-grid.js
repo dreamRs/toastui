@@ -23,7 +23,7 @@ export function ProxyGrid() {
           method.apply(grid, args);
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            utils.sendGridData(grid, obj.id, config);
+            utils.sendGridData(grid, obj.id, config, "proxy-custom");
           }
         }
       }
@@ -40,7 +40,7 @@ export function ProxyGrid() {
           );
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            utils.sendGridData(grid, obj.id, config);
+            utils.sendGridData(grid, obj.id, config, "proxy-set-column-values");
           }
         }
       }
@@ -56,7 +56,7 @@ export function ProxyGrid() {
           );
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            utils.sendGridData(grid, obj.id, config);
+            utils.sendGridData(grid, obj.id, config, "proxy-set-row");
           }
         }
       }
@@ -77,7 +77,7 @@ export function ProxyGrid() {
           grid.appendRows(data, true);
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            utils.sendGridData(grid, obj.id, config);
+            utils.sendGridData(grid, obj.id, config, "proxy-add-rows");
           }
         }
       }
@@ -93,7 +93,7 @@ export function ProxyGrid() {
           }
           var config = utils.getConfig(obj.id);
           if (config.dataAsInput === true) {
-            utils.sendGridData(grid, obj.id, config);
+            utils.sendGridData(grid, obj.id, config, "proxy-delete-rows");
           }
         }
       }

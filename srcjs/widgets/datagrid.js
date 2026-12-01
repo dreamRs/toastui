@@ -199,18 +199,18 @@ HTMLWidgets.widget({
 
         // Edit
         if (HTMLWidgets.shinyMode && x.dataAsInput === true) {
-          sendGridData(grid, el.id, x);
+          sendGridData(grid, el.id, x, "init");
           grid.on("afterSort", function (ev) {
-            sendGridData(grid, el.id, x);
+            sendGridData(grid, el.id, x, "sort");
           });
           grid.on("afterUnsort", function (ev) {
-            sendGridData(grid, el.id, x);
+            sendGridData(grid, el.id, x, "sort");
           });
           grid.on("afterFilter", function (ev) {
-            sendGridData(grid, el.id, x);
+            sendGridData(grid, el.id, x, "filter");
           });
           grid.on("afterUnfilter", function (ev) {
-            sendGridData(grid, el.id, x);
+            sendGridData(grid, el.id, x, "filter");
           });
           if (x.validationInput === true) {
             Shiny.setInputValue(
@@ -235,7 +235,7 @@ HTMLWidgets.widget({
                   "', sending data at each change instead."
               );
               grid.on("afterChange", function (ev) {
-                sendGridData(grid, el.id, x);
+                sendGridData(grid, el.id, x, "edit");
               });
             } else {
               // remove listener from a previous render
@@ -246,14 +246,14 @@ HTMLWidgets.widget({
                 // `ev` here is a DOM event: use the grid instance directly
                 grid.finishEditing();
                 grid.blur();
-                sendGridData(grid, el.id, x);
+                sendGridData(grid, el.id, x, "edit");
               };
               editButton.addEventListener("click", onEditButtonClick);
               editButtonListener = { button: editButton, fun: onEditButtonClick };
             }
           } else {
             grid.on("afterChange", function (ev) {
-              sendGridData(grid, el.id, x);
+              sendGridData(grid, el.id, x, "edit");
             });
           }
         }
@@ -271,7 +271,7 @@ HTMLWidgets.widget({
               rowKey: ev.rowKey + 1,
               targetRowKey: ev.targetRowKey + 1,
             }, {priority: "event"});
-            sendGridData(grid, el.id, x);
+            sendGridData(grid, el.id, x, "drop");
           });
         }
       },

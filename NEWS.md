@@ -1,6 +1,7 @@
 # toastui 0.4.1
 
 * Added proxy method `editor_proxy_reset()` to reset an editor.
+* `input$<outputId>_data` / `input$<outputId>_data_filtered` (`datagrid()`, `grid_editor()`) now have an attribute `"event"` indicating what triggered the update: `"init"`, `"edit"`, `"sort"`, `"filter"`, `"drop"` or `"proxy-*"`.
 * `input$<outputId>_data` / `input$<outputId>_data_filtered` (`datagrid()`) and row selection (`grid_selection_row()`): columns are now converted back to their original type, values like `"01200"` or `"T"` in character columns are no longer modified. Missing values no longer cause an error in row selection.
 * `grid_editor_opts()`: fixed `actionButtonId` (JavaScript error when clicking the button) and fixed editing inputs not updated when used in a Shiny module without `actionButtonId`.
 * `grid_editor(type = "number")`: numeric validation is now applied.
@@ -26,7 +27,7 @@
 
 * Updated `cal_props()` example.
 * Turn off `usageStatistics` option for `datagrid()` and `chart()` (same as for `calendar()`).
-* `datagridOutput()` / `renderDatagrid()` fixed a bug causing table to have a css class `recalculating` added to the outpput element.
+* `datagridOutput()` / `renderDatagrid()` fixed a bug causing table to have a css class `recalculating` added to the output element.
 
 
 

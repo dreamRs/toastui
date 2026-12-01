@@ -53,6 +53,9 @@ A \code{datagrid} htmlwidget.
 \description{
 Allow to edit content of columns with different inputs,
 then retrieve value server-side in shiny application with \verb{input$<outputId>_data}.
+Use \verb{attr(input$<outputId>_data, "event")} to know if data comes from the
+initialization of the grid (\code{"init"}) or from an edition by the user (\code{"edit"}),
+see section \emph{Special inputs} in \code{\link[=renderDatagrid]{renderDatagrid()}}.
 }
 \examples{
 library(toastui)

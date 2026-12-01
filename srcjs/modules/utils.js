@@ -46,7 +46,9 @@ export function addStyle(styles, id) {
 }
 
 // Send grid's data (all and filtered) to Shiny
-export function sendGridData(grid, id, config) {
+// `event` describes what triggered the update: "init", "edit", "sort", "filter",
+// "drop" or "proxy-*" (data modified from the server with a proxy method).
+export function sendGridData(grid, id, config, event) {
   if (!HTMLWidgets.shinyMode || typeof grid === "undefined" || typeof config === "undefined") {
     return;
   }
@@ -54,11 +56,13 @@ export function sendGridData(grid, id, config) {
     data: grid.getData(),
     colnames: config.colnames,
     coltypes: config.coltypes,
+    event: event,
   }, {priority: "event"});
   Shiny.setInputValue(id + "_data_filtered:datagridEdit", {
     data: grid.getFilteredData(),
     colnames: config.colnames,
     coltypes: config.coltypes,
+    event: event,
   }, {priority: "event"});
 }
 
