@@ -9,7 +9,7 @@ applications and interactive Rmd documents."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">toastui</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9100</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,6 +94,12 @@ is useful if you want to save an expression in a variable.</p></dd>
     <p>The following <code>input</code> values will be accessible in the server:</p><ul><li><p><strong>input$outputId_data</strong> : contain the data displayed in grid, only available when <code>datagrid(data_as_input = TRUE)</code> or when using <code><a href="grid-editor.html">grid_editor()</a></code></p></li>
 <li><p><strong>input$outputId_data_filtered</strong> : contain the filtered data displayed in grid, only available when <code>datagrid(data_as_input = TRUE)</code> or when using <code><a href="grid-editor.html">grid_editor()</a></code></p></li>
 <li><p><strong>input$outputId_validation</strong> : contain results of validation rules applied to data, only available when using <code>validation</code> argument in <code><a href="grid-editor.html">grid_editor()</a></code></p></li>
+</ul><p><code>input$outputId_data</code> and <code>input$outputId_data_filtered</code> have an attribute <code>"event"</code>
+indicating what triggered the update of the input, retrieve it with <code>attr(input$outputId_data, "event")</code>:</p><ul><li><p><code>"init"</code>: the grid has been rendered (or re-rendered).</p></li>
+<li><p><code>"edit"</code>: data has been edited by the user in the grid (see <code><a href="grid-editor.html">grid_editor()</a></code>).</p></li>
+<li><p><code>"sort"</code> / <code>"filter"</code>: the grid has been sorted / filtered (or sort / filter removed).</p></li>
+<li><p><code>"drop"</code>: a row has been moved with drag and drop (<code>datagrid(draggable = TRUE)</code>).</p></li>
+<li><p><code>"proxy-add-rows"</code>, <code>"proxy-delete-rows"</code>, ...: data has been modified from the server with a proxy method (e.g. <code><a href="grid_proxy_add_row.html">grid_proxy_add_row()</a></code>).</p></li>
 </ul><p>These other inputs can be defined using other functions:</p><ul><li><p><em>row selection</em>: giving row selected with checkboxes or radio buttons in <code>inputId</code> defined in <code><a href="grid_selection_row.html">grid_selection_row()</a></code></p></li>
 <li><p><em>cell selection</em>: giving cell selected with mouse in <code>inputId</code> defined in <code><a href="grid_selection_cell.html">grid_selection_cell()</a></code></p></li>
 <li><p><em>cell clicked</em>: giving row index and column name of cell clicked in <code>inputId</code> defined in <code><a href="grid_click.html">grid_click()</a></code></p></li>

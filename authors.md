@@ -18,13 +18,13 @@ Source:
 [`DESCRIPTION`](https://github.com/dreamRs/toastui/blob/master/DESCRIPTION)
 
 Perrier V, Meyer F (2026). *toastui: Interactive Tables, Calendars,
-Charts and Editor for the Web*. R package version 0.4.0.9000,
+Charts and Editor for the Web*. R package version 0.4.0.9100,
 <https://dreamrs.github.io/toastui/>.
 
     @Manual{,
       title = {toastui: Interactive Tables, Calendars, Charts and Editor for the Web},
       author = {Victor Perrier and Fanny Meyer},
       year = {2026},
-      note = {R package version 0.4.0.9000},
+      note = {R package version 0.4.0.9100},
       url = {https://dreamrs.github.io/toastui/},
     }

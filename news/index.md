@@ -6,6 +6,11 @@
   [`editor_proxy_reset()`](https://dreamrs.github.io/toastui/reference/editor_proxy_reset.md)
   to reset an editor.
 - `input$<outputId>_data` / `input$<outputId>_data_filtered`
+  ([`datagrid()`](https://dreamrs.github.io/toastui/reference/datagrid.md),
+  [`grid_editor()`](https://dreamrs.github.io/toastui/reference/grid-editor.md))
+  now have an attribute `"event"` indicating what triggered the update:
+  `"init"`, `"edit"`, `"sort"`, `"filter"`, `"drop"` or `"proxy-*"`.
+- `input$<outputId>_data` / `input$<outputId>_data_filtered`
   ([`datagrid()`](https://dreamrs.github.io/toastui/reference/datagrid.md))
   and row selection
   ([`grid_selection_row()`](https://dreamrs.github.io/toastui/reference/grid_selection_row.md)):
@@ -68,7 +73,7 @@ CRAN release: 2024-09-18
   /
   [`renderDatagrid()`](https://dreamrs.github.io/toastui/reference/datagrid-shiny.md)
   fixed a bug causing table to have a css class `recalculating` added to
-  the outpput element.
+  the output element.
 
 ## toastui 0.3.3
 

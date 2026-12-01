@@ -1,7 +1,11 @@
 # Grid editor for columns
 
 Allow to edit content of columns with different inputs, then retrieve
-value server-side in shiny application with `input$<outputId>_data`.
+value server-side in shiny application with `input$<outputId>_data`. Use
+`attr(input$<outputId>_data, "event")` to know if data comes from the
+initialization of the grid (`"init"`) or from an edition by the user
+(`"edit"`), see section *Special inputs* in
+[`renderDatagrid()`](https://dreamrs.github.io/toastui/reference/datagrid-shiny.md).
 
 ## Usage
 
