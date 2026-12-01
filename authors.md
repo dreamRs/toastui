@@ -15,7 +15,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/dreamRs/toastui/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/dreamRs/toastui/blob/v0.4.1/DESCRIPTION)
 
 Perrier V, Meyer F (2026). *toastui: Interactive Tables, Calendars,
 Charts and Editor for the Web*. R package version 0.4.1,
