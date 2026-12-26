@@ -226,6 +226,18 @@ cal_proxy_update <- function(proxy, value) {
     calendarId <- value$calendarId
     id <- value$id
   }
+  if (!is.null(calendarId)) {
+    calendarId <- as.character(calendarId)
+  }
+  if (!is.null(id)) {
+    id <- as.character(id)
+  }
+  if (!is.null(value$calendarId)) {
+    value$calendarId <- as.character(value$calendarId)
+  }
+  if (!is.null(value$id)) {
+    value$id <- as.character(value$id)
+  }
   .call_proxy(
     proxy = proxy,
     name = "calendar-update",

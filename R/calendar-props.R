@@ -1,5 +1,8 @@
 
 .add_calendar <- function(widget, calendar) {
+  if (!is.null(calendar$id)) {
+    calendar$id <- as.character(calendar$id)
+  }
   widget$x$options$calendars <- c(
     widget$x$options$calendars,
     list(calendar)
