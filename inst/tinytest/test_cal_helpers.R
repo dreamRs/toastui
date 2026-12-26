@@ -121,3 +121,46 @@ expect_inherits(cal_demo_props(), "data.frame")
 
 expect_true(hasName(cal_demo_props(), "id"))
 expect_true(hasName(cal_demo_props(), "name"))
+
+
+# ID coercion for cal_props and cal_proxy_update ---------------------------
+
+props_num_list <- calendar() %>%
+  cal_props(list(id = 1, name = "PERSO"), list(id = 2, name = "WORK"))
+expect_identical(props_num_list$x$options$calendars[[1]]$id, "1")
+expect_identical(props_num_list$x$options$calendars[[2]]$id, "2")
+
+props_num_df <- calendar() %>%
+  cal_props(data.frame(id = 1:2, name = c("PERSO", "WORK"), stringsAsFactors = FALSE))
+expect_identical(props_num_df$x$options$calendars[[1]]$id, "1")
+expect_identical(props_num_df$x$options$calendars[[2]]$id, "2")
+
+props_num_args <- calendar() %>%
+  cal_props(id = 123, name = "My Calendar")
+expect_identical(props_num_args$x$options$calendars[[1]]$id, "123")
+
+sent_msgs <- list()
+mock_session <- list(
+  ns = function(x) "",
+  sendCustomMessage = function(type, message) {
+    sent_msgs[[length(sent_msgs) + 1L]] <<- list(type = type, message = message)
+  }
+)
+cal_proxy <- calendar_proxy("my_calendar", session = mock_session)
+
+cal_proxy_update(cal_proxy, list(
+  schedule = list(id = 10, calendarId = 1),
+  changes = list(calendarId = 2, title = "Updated")
+))
+expect_identical(sent_msgs[[1]]$type, "proxy-toastui-calendar-update")
+expect_identical(sent_msgs[[1]]$message$data$id, "10")
+expect_identical(sent_msgs[[1]]$message$data$calendarId, "1")
+expect_identical(sent_msgs[[1]]$message$data$schedule$calendarId, "2")
+expect_identical(sent_msgs[[1]]$message$data$schedule$title, "Updated")
+
+cal_proxy_update(cal_proxy, list(id = 10, calendarId = 2, title = "Direct"))
+expect_identical(sent_msgs[[2]]$message$data$id, "10")
+expect_identical(sent_msgs[[2]]$message$data$calendarId, "2")
+expect_identical(sent_msgs[[2]]$message$data$schedule$id, "10")
+expect_identical(sent_msgs[[2]]$message$data$schedule$calendarId, "2")
+
